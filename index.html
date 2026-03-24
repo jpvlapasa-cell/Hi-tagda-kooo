@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Venus' Birthday Adventure 🎉</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6f0;
+      padding: 50px;
+    }
+    h1 { color: #ff4d88; }
+    #trap-container {
+      position: relative;
+      height: 350px;
+      margin-top: 30px;
+    }
+    .optionBtn {
+      position: absolute;
+      padding: 12px 20px;
+      background: white;
+      border-radius: 12px;
+      border: 2px solid #ff4d88;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .optionBtn:hover {
+      background: #ffb3d1;
+    }
+  </style>
+</head>
+<body>
+
+<div id="content"></div>
+
+<script>
+const name = "Venus";
+let trapStep = 1;
+
+// Start experience
+function start() {
+  showTrap();
+}
+
+// Show trap flow
+function showTrap() {
+  document.getElementById("content").innerHTML = `
+    <h1>💌 Hey ${name}...</h1>
+    <p>Ganahan ta ko makig birthday date nimo? 🥺</p>
+    <div id="trap-container"></div>
+  `;
+  renderTrapButtons();
+}
+
+// Render the buttons for trap
+function renderTrapButtons() {
+  const container = document.getElementById('trap-container');
+  container.innerHTML = "";
+
+  const noBtn = document.createElement('button');
+  noBtn.className = "optionBtn";
+  noBtn.innerText = getNoText(trapStep);
+  noBtn.onclick = moveNoButton;
+  
+  const yesBtn = document.createElement('button');
+  yesBtn.className = "optionBtn";
+  yesBtn.innerText = "💖 Sige, mag-date ta";
+  yesBtn.style.bottom = "20px";
+  yesBtn.style.left = "50%";
+  yesBtn.style.transform = "translateX(-50%)";
+  yesBtn.onclick = startRealChoices;
+
+  container.appendChild(noBtn);
+  container.appendChild(yesBtn);
+
+  // initial random position for No button
+  moveNoButton();
+}
+
+// Returns the “No” text depending on step
+function getNoText(step) {
+  switch(step) {
+    case 1: return "😅 Umm... dili ko makigdate nimo";
+    case 2: return "😬 Still no...";
+    case 3: return "😢 Di nako nimo love? Kay di naman ka makig date? 🥺";
+    case 4: return "😤 Pwerti na ka bibo oi 😅";
+    case 5: return "😩 Dili na jud ko mo give up 😏";
+    case 6: return "💔 Last chance... sige na ba!!! Ay sig galaw!!! 😭";
+    default: return "😅 Umm... dili ko makigdate nimo";
+  }
+}
+
+// Moves the No button randomly within the container
+function moveNoButton() {
+  const container = document.getElementById('trap-container');
+  const noBtn = container.querySelector('.optionBtn');
+
+  const maxX = container.clientWidth - noBtn.offsetWidth;
+  const maxY = container.clientHeight - noBtn.offsetHeight;
+
+  const randomX = Math.floor(Math.random() * maxX);
+  const randomY = Math.floor(Math.random() * maxY);
+
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+
+  // Increase trap step each time user clicks No
+  trapStep = Math.min(trapStep + 1, 6);
+}
+
+// Birthday adventure options
+function startRealChoices() {
+  document.getElementById("content").innerHTML = `
+    <h1>🎉 ${name}'s Birthday Adventure 🎉</h1>
+    <p>Pili unsa imong ganahan nga perfect vibe 💖</p>
+
+    <div class="option" onclick="chooseOption(1)">
+      🌈 Magical & Dreamy Adventure
+    </div>
+    <div class="option" onclick="chooseOption(2)">
+      🍲 Cozy & Delicious Journey
+    </div>
+    <div class="option" onclick="chooseOption(3)">
+      🏎️ Fast & Exciting Challenge
+    </div>
+  `;
+}
+
+// Reveal real activities
+function chooseOption(option) {
+  if(option === 1) {
+    document.getElementById("content").innerHTML = `
+      <h2>✨ Magical & Dreamy Adventure</h2>
+      <p>Reveal time! 🎉</p>
+      <div class="option" onclick="finalReveal('🍽️ SM Seaside + Fantasy World 🎮 + 🍦 Ice cream date')">
+        Click to see your real adventure!
+      </div>
+    `;
+  }
+
+  if(option === 2) {
+    document.getElementById("content").innerHTML = `
+      <h2>🍲 Cozy & Delicious Journey</h2>
+      <p>Pili sa imong gusto nga resto! 🍴</p>
+
+      <div class="option" onclick="finalReveal('🔥 Long Men Hotpot at Rahman St. Zapatera + Coffee/Milktea ☕ + 🌇 Sunset walk')">
+        Long Men Hotpot
+      </div>
+      <div class="option" onclick="finalReveal('🥢 Pukot at Lahug + Coffee/Milktea ☕ + 🌇 Sunset walk')">
+        Pukot
+      </div>
+      <div class="option" onclick="finalReveal('🥩 Seared Steaks and Chops at IT Park + Coffee/Milktea ☕ + 🌇 Sunset walk')">
+        Seared Steaks and Chops
+      </div>
+    `;
+  }
+
+  if(option === 3) {
+    document.getElementById("content").innerHTML = `
+      <h2>🏎️ Fast & Exciting Challenge</h2>
+      <p>Reveal time! 🎉</p>
+      <div class="option" onclick="finalReveal('🏎️ Go Kart at Panagdait Kasambagan + 🍽️ Late Lunch + 🎮 Arcade games')">
+        Click to see your real adventure!
+      </div>
+    `;
+  }
+}
+
+// Final reveal page
+function finalReveal(plan) {
+  document.getElementById("content").innerHTML = `
+    <h1>🎯 Twist, ${name}...</h1>
+    <p>Imo gipili:</p>
+    <h2>${plan}</h2>
+    <p>Pero, surprise... 👀</p>
+    <h2>Gi-plano na ni daan ❤️</h2>
+    <p>Ang imo ra buhaton kay mo-appear ug lingaw sa imong adlaw ✨</p>
+  `;
+}
+
+// Start the experience
+start();
+</script>
+
+</body>
+</html>
